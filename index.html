@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Repaso JavaScript III - Validación de Formularios</title>
+    <script type="text/javascript">
+        function validaFormulario() {
+            // PASO 1: Agarrar todos los elementos del formulario por su ID
+            var nombre = document.getElementById("nombre");
+            var password = document.getElementById("password");
+            var edad = document.getElementById("edad");
+            var provincia = document.getElementById("provincia");
+            var acepto = document.getElementById("acepto");
+            // PASO 2: Empezar a evaluar cada campo uno a uno
+            // 1. Validar que el nombre no esté vacío
+            if (nombre.value.length == 0) {
+                alert("El nombre no puede estar vacío");
+                nombre.focus(); // Coloca el cursor en el campo del error
+                return false;   // Interrumpe el envío
+            }
+            // 2. Validar que la contraseña tenga al menos 6 caracteres
+            if (password.value.length < 6) {
+                alert("La contraseña debe tener al menos 6 caracteres");
+                password.focus();
+                return false;
+            }
+            // 3. Validar que la edad sea mayor o igual a 18
+            if (edad.value < 18) {
+                alert("Debes ser mayor de 18 años");
+                edad.focus();
+                return false;
+            }
+            // 4. Validar que se haya elegido una provincia
+            if (provincia.value == "ninguna") {
+                alert("Debes elegir una provincia");
+                provincia.focus();
+                return false;
+            }
+            // 5. Validar que el checkbox de condiciones esté marcado
+            if (acepto.checked == false) {
+                alert("Debes aceptar las condiciones");
+                acepto.focus();
+                return false;
+            }
+            // PASO 3: Si supera todas las barreras, la función devuelve true y el formulario se envía
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Registro de Usuario</h2>
+
+    <form action="procesa.php" onsubmit="return validaFormulario()">
+        
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre"><br><br>
+
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" name="password"><br><br>
+
+        <label for="edad">Edad:</label>
+        <input type="number" id="edad" name="edad"><br><br>
+
+        <label for="provincia">Provincia:</label>
+        <select id="provincia" name="provincia">
+            <option value="ninguna">Elija una...</option>
+            <option value="madrid">Madrid</option>
+            <option value="toledo">Toledo</option>
+            <option value="cuenca">Cuenca</option>
+            <option value="ciudadreal">Ciudad Real</option>
+        </select><br><br>
+
+        <input type="checkbox" id="acepto" name="acepto">
+        <label for="acepto">Acepto las condiciones de uso</label><br><br>
+
+        <input type="submit" value="Enviar">
+
+    </form>
+
+</body>
+</html>
